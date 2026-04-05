@@ -1,0 +1,144 @@
+You are a senior full-stack engineer. I have a web app built in Replit that needs fixes and improvements.
+
+Please analyze the existing code and make the following changes carefully without breaking existing functionality.
+
+### 1. Fix Albanian Language (Primary Language)
+
+* Set Albanian as the default language across the entire app
+* Ensure all UI text is properly translated into natural Albanian (not literal/robotic translations, use wording common in Kosovo)
+* Fix any encoding or character issues (ë, ç, etc.)
+* If a translation system exists, refactor it to be consistent (e.g. JSON i18n structure)
+* Do not mix English and Albanian in the UI
+
+---
+
+### 2. Improve UI/UX Design
+
+* Make the design modern, clean, and mobile-friendly
+* Improve spacing, font sizes, and color consistency
+* Ensure buttons, alerts, and navigation are intuitive
+* Keep the design simple and professional (similar to modern SaaS apps)
+* Do not overcomplicate with heavy animations
+
+---
+
+### 3. Fix Authentication System (with Roles)
+
+* Remove any fake or auto-generated login behavior
+* Implement a real authentication system:
+
+  * Email + password login
+  * Proper validation
+  * Error handling (wrong password, user not found)
+
+#### Role System:
+
+There are two roles:
+
+1. Citizen (default)
+2. Authority
+
+#### Registration Logic:
+
+* By default, all users register as **citizens**
+* To register as an **authority**, the user must enter a special access code:
+
+  * Example: "authority2026"
+* If the correct code is entered:
+
+  * Assign role = "authority"
+* If the code is missing or incorrect:
+
+  * Assign role = "citizen"
+
+#### Requirements:
+
+* Store user role in the database (e.g. role: "citizen" | "authority")
+* After login:
+
+  * Redirect users based on role:
+
+    * Citizen → user dashboard
+    * Authority → admin dashboard
+
+#### Permissions:
+
+Citizen can:
+
+* View flood alerts
+* Receive notifications
+* Report floods (with image upload)
+
+Citizen cannot:
+
+* Access admin/dashboard for authorities
+
+Authority can:
+
+* Access admin dashboard
+* View all flood reports submitted by citizens (including images and details)
+
+Authority cannot:
+
+* Submit reports as citizens
+
+#### Technical Requirements:
+
+* Protect routes based on authentication and role
+* Implement middleware to check user role before allowing access to admin routes
+* Use a simple backend solution (e.g. Express + JWT or Firebase Auth)
+* Ensure users can:
+
+  * Register
+  * Log in
+  * Stay logged in (session/token)
+
+---
+
+### 4. Data Enrichment (IMPORTANT - External Data Sources)
+
+In addition to the existing app functionality, research and integrate additional data sources related to floods and hydrography to improve the app’s usefulness.
+
+#### Requirements:
+
+* Search for reliable online data sources related to:
+
+  * Flood alerts
+  * Weather and rainfall
+  * River levels
+  * Hydrography in Kosovo (especially Prishtina region)
+
+* Also explore **real-time and alternative data sources**, including:
+
+  * Social media platforms (e.g. posts about floods, images, reports)
+  * Public APIs (weather, flood monitoring, satellite data)
+  * Open datasets (GIS, maps, environmental data)
+
+#### Implementation Expectations:
+
+* Suggest and, if possible, integrate relevant APIs
+* Create a simple system to fetch and display this data in the app
+* If full integration is not possible, clearly explain how it can be added
+* Ensure data is presented clearly in the UI (e.g. alerts, map, feed)
+
+#### Goal:
+
+Enhance the app so it is not only user-report based, but also informed by **real-world, real-time flood-related data**
+
+---
+
+### Constraints
+
+* Do not rewrite the entire app unless necessary
+* Keep the code clean and modular
+* Comment important changes
+* Explain what you changed and why
+
+---
+
+### Output format
+
+1. Summary of issues found
+2. Code changes (organized by feature)
+3. Explanation of improvements
+4. Any recommendations for further improvements

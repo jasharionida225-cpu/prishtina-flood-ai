@@ -1,0 +1,929 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Prishtina AI Flood Detection System API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: floods
+    description: Flood events and alerts
+  - name: sensors
+    description: Drain sensors and water level monitors
+  - name: weather
+    description: Weather data and forecasts
+  - name: alerts
+    description: Citizen alerts and notifications
+  - name: predictions
+    description: AI flood risk predictions
+  - name: reports
+    description: Citizen-submitted drain blockage reports
+  - name: dashboard
+    description: Authority dashboard aggregates
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /floods:
+    get:
+      operationId: listFloods
+      tags: [floods]
+      summary: List flood events
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, resolved, all]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of flood events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FloodEvent"
+    post:
+      operationId: createFlood
+      tags: [floods]
+      summary: Create a flood event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFloodEventBody"
+      responses:
+        "201":
+          description: Flood event created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FloodEvent"
+
+  /floods/{id}:
+    get:
+      operationId: getFlood
+      tags: [floods]
+      summary: Get a flood event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Flood event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FloodEvent"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateFlood
+      tags: [floods]
+      summary: Update a flood event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateFloodEventBody"
+      responses:
+        "200":
+          description: Updated flood event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FloodEvent"
+
+  /sensors:
+    get:
+      operationId: listSensors
+      tags: [sensors]
+      summary: List all drain/water sensors
+      responses:
+        "200":
+          description: List of sensors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Sensor"
+    post:
+      operationId: createSensor
+      tags: [sensors]
+      summary: Create a sensor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSensorBody"
+      responses:
+        "201":
+          description: Sensor created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sensor"
+
+  /sensors/{id}:
+    get:
+      operationId: getSensor
+      tags: [sensors]
+      summary: Get a sensor by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sensor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sensor"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateSensor
+      tags: [sensors]
+      summary: Update sensor reading
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSensorBody"
+      responses:
+        "200":
+          description: Updated sensor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sensor"
+
+  /weather/current:
+    get:
+      operationId: getCurrentWeather
+      tags: [weather]
+      summary: Get current weather data for Prishtina
+      responses:
+        "200":
+          description: Current weather
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherData"
+
+  /weather/history:
+    get:
+      operationId: getWeatherHistory
+      tags: [weather]
+      summary: Get weather history
+      parameters:
+        - name: hours
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Weather history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeatherData"
+
+  /alerts:
+    get:
+      operationId: listAlerts
+      tags: [alerts]
+      summary: List all active alerts
+      parameters:
+        - name: severity
+          in: query
+          schema:
+            type: string
+            enum: [low, medium, high, critical]
+        - name: active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+    post:
+      operationId: createAlert
+      tags: [alerts]
+      summary: Create an alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAlertBody"
+      responses:
+        "201":
+          description: Alert created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+
+  /alerts/{id}/dismiss:
+    patch:
+      operationId: dismissAlert
+      tags: [alerts]
+      summary: Dismiss an alert
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Alert dismissed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+
+  /predictions/current:
+    get:
+      operationId: getCurrentPrediction
+      tags: [predictions]
+      summary: Get current AI flood risk prediction
+      responses:
+        "200":
+          description: Current prediction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FloodPrediction"
+
+  /predictions/zones:
+    get:
+      operationId: getRiskZones
+      tags: [predictions]
+      summary: Get risk zones map data
+      responses:
+        "200":
+          description: Risk zones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RiskZone"
+
+  /reports:
+    get:
+      operationId: listReports
+      tags: [reports]
+      summary: List citizen drain blockage reports
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, reviewed, resolved]
+      responses:
+        "200":
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DrainReport"
+    post:
+      operationId: createReport
+      tags: [reports]
+      summary: Submit a drain blockage report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDrainReportBody"
+      responses:
+        "201":
+          description: Report submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DrainReport"
+
+  /reports/{id}/status:
+    patch:
+      operationId: updateReportStatus
+      tags: [reports]
+      summary: Update report status (authority only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateReportStatusBody"
+      responses:
+        "200":
+          description: Report updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DrainReport"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get authority dashboard summary
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/flood-history:
+    get:
+      operationId: getFloodHistory
+      tags: [dashboard]
+      summary: Get flood event history chart data
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Flood history chart data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FloodHistoryPoint"
+
+  /dashboard/sensor-stats:
+    get:
+      operationId: getSensorStats
+      tags: [dashboard]
+      summary: Get sensor statistics summary
+      responses:
+        "200":
+          description: Sensor statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SensorStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    FloodEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+        location:
+          type: string
+        street:
+          type: string
+        district:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        status:
+          type: string
+          enum: [active, resolved]
+        waterLevelCm:
+          type: number
+        description:
+          type: ["string", "null"]
+        reportedAt:
+          type: string
+          format: date-time
+        resolvedAt:
+          type: ["string", "null"]
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - location
+        - street
+        - district
+        - lat
+        - lng
+        - severity
+        - status
+        - waterLevelCm
+        - description
+        - reportedAt
+        - resolvedAt
+        - createdAt
+
+    CreateFloodEventBody:
+      type: object
+      properties:
+        location:
+          type: string
+        street:
+          type: string
+        district:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        waterLevelCm:
+          type: number
+        description:
+          type: ["string", "null"]
+      required:
+        - location
+        - street
+        - district
+        - lat
+        - lng
+        - severity
+        - waterLevelCm
+
+    UpdateFloodEventBody:
+      type: object
+      properties:
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        status:
+          type: string
+          enum: [active, resolved]
+        waterLevelCm:
+          type: number
+        description:
+          type: ["string", "null"]
+
+    Sensor:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        street:
+          type: string
+        district:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        type:
+          type: string
+          enum: [drain, water_level, rainfall]
+        status:
+          type: string
+          enum: [normal, warning, critical, offline]
+        waterLevelCm:
+          type: number
+        blockagePercent:
+          type: number
+        lastReadingAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - street
+        - district
+        - lat
+        - lng
+        - type
+        - status
+        - waterLevelCm
+        - blockagePercent
+        - lastReadingAt
+        - createdAt
+
+    CreateSensorBody:
+      type: object
+      properties:
+        name:
+          type: string
+        street:
+          type: string
+        district:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        type:
+          type: string
+          enum: [drain, water_level, rainfall]
+      required:
+        - name
+        - street
+        - district
+        - lat
+        - lng
+        - type
+
+    UpdateSensorBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [normal, warning, critical, offline]
+        waterLevelCm:
+          type: number
+        blockagePercent:
+          type: number
+
+    WeatherData:
+      type: object
+      properties:
+        id:
+          type: integer
+        tempC:
+          type: number
+        humidity:
+          type: number
+        rainfallMmPerHr:
+          type: number
+        windSpeedKmh:
+          type: number
+        condition:
+          type: string
+        description:
+          type: string
+        recordedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - tempC
+        - humidity
+        - rainfallMmPerHr
+        - windSpeedKmh
+        - condition
+        - description
+        - recordedAt
+
+    Alert:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        street:
+          type: ["string", "null"]
+        district:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        dismissedAt:
+          type: ["string", "null"]
+          format: date-time
+      required:
+        - id
+        - title
+        - message
+        - severity
+        - street
+        - district
+        - isActive
+        - createdAt
+        - dismissedAt
+
+    CreateAlertBody:
+      type: object
+      properties:
+        title:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        street:
+          type: ["string", "null"]
+        district:
+          type: ["string", "null"]
+      required:
+        - title
+        - message
+        - severity
+
+    FloodPrediction:
+      type: object
+      properties:
+        id:
+          type: integer
+        overallRiskScore:
+          type: number
+        riskLevel:
+          type: string
+          enum: [low, medium, high, critical]
+        predictedFloodAreas:
+          type: array
+          items:
+            type: string
+        confidencePercent:
+          type: number
+        triggerFactors:
+          type: array
+          items:
+            type: string
+        nextUpdateAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - overallRiskScore
+        - riskLevel
+        - predictedFloodAreas
+        - confidencePercent
+        - triggerFactors
+        - nextUpdateAt
+        - createdAt
+
+    RiskZone:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        district:
+          type: string
+        riskLevel:
+          type: string
+          enum: [low, medium, high, critical]
+        riskScore:
+          type: number
+        affectedStreets:
+          type: array
+          items:
+            type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        radius:
+          type: number
+      required:
+        - id
+        - name
+        - district
+        - riskLevel
+        - riskScore
+        - affectedStreets
+        - lat
+        - lng
+        - radius
+
+    DrainReport:
+      type: object
+      properties:
+        id:
+          type: integer
+        reporterName:
+          type: ["string", "null"]
+        street:
+          type: string
+        district:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        description:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high]
+        status:
+          type: string
+          enum: [pending, reviewed, resolved]
+        photoUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - reporterName
+        - street
+        - district
+        - lat
+        - lng
+        - description
+        - severity
+        - status
+        - photoUrl
+        - createdAt
+        - updatedAt
+
+    CreateDrainReportBody:
+      type: object
+      properties:
+        reporterName:
+          type: ["string", "null"]
+        street:
+          type: string
+        district:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        description:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high]
+        photoUrl:
+          type: ["string", "null"]
+      required:
+        - street
+        - district
+        - lat
+        - lng
+        - description
+        - severity
+
+    UpdateReportStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, reviewed, resolved]
+      required:
+        - status
+
+    DashboardSummary:
+      type: object
+      properties:
+        activeFloodCount:
+          type: integer
+        totalSensors:
+          type: integer
+        criticalSensors:
+          type: integer
+        offlineSensors:
+          type: integer
+        activeAlerts:
+          type: integer
+        pendingReports:
+          type: integer
+        overallRiskLevel:
+          type: string
+          enum: [low, medium, high, critical]
+        currentRainfallMmPerHr:
+          type: number
+        lastUpdatedAt:
+          type: string
+          format: date-time
+      required:
+        - activeFloodCount
+        - totalSensors
+        - criticalSensors
+        - offlineSensors
+        - activeAlerts
+        - pendingReports
+        - overallRiskLevel
+        - currentRainfallMmPerHr
+        - lastUpdatedAt
+
+    FloodHistoryPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        floodCount:
+          type: integer
+        maxSeverity:
+          type: string
+        rainfallMm:
+          type: number
+      required:
+        - date
+        - floodCount
+        - maxSeverity
+        - rainfallMm
+
+    SensorStats:
+      type: object
+      properties:
+        totalSensors:
+          type: integer
+        normalCount:
+          type: integer
+        warningCount:
+          type: integer
+        criticalCount:
+          type: integer
+        offlineCount:
+          type: integer
+        avgWaterLevelCm:
+          type: number
+        avgBlockagePercent:
+          type: number
+      required:
+        - totalSensors
+        - normalCount
+        - warningCount
+        - criticalCount
+        - offlineCount
+        - avgWaterLevelCm
+        - avgBlockagePercent

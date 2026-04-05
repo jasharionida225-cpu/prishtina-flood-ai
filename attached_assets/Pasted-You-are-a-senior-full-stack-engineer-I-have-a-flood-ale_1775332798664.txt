@@ -1,0 +1,58 @@
+You are a senior full-stack engineer. I have a flood alert app built in Replit. The app currently has a home page with a map, citizen and authority roles, and a login system. Your task is to enhance and fix the app with the following features:
+
+1. Real-Time User Location
+- Detect the user’s exact location using GPS/browser geolocation API
+- Show user location as a marker on the map on the home page
+- Update location dynamically as the user moves
+
+2. Danger Zone Alerts
+- Add map overlays showing high-risk flood areas
+- If a user is in a high-risk zone:
+    - Show a pop-up alert in Albanian: "Ju ndodheni në një zonë me rrezik të lartë për përmbytje!"
+    - Highlight the user marker in red
+- Optional: add sound or visual notification
+
+3. Emergency Alert Button
+- Add a button: "Alert authorities"
+- When clicked, it sends the user’s location and ID to the authority dashboard or API
+- Optional: pre-filled message with location and risk level
+
+4. Guidance Section
+- Add a section or modal titled: "Çfarë të bëni në rast përmbytjeje"
+- Include step-by-step guidance in Albanian for users in danger zones
+- Steps should be clear and actionable
+
+5. Login System Fixes
+- Fix the demo login so that real registration and login work correctly
+- Preserve roles:
+    - Citizen: can view map, report floods, receive alerts
+    - Authority: can see all reports, view dashboard
+- Ensure registration with authority code "authority2026" works
+- Ensure proper validation, hashed passwords, and persistent sessions
+
+6. Map Integration
+- Ensure the map on the home page is interactive (zoom, pan, click markers)
+- Overlay high-risk areas
+- Show markers for citizen flood reports
+
+7. Language & UI
+- Keep Albanian as the main language
+- Do not mix English and Albanian
+- Preserve current UI/UX but improve clarity where needed
+
+8. Extra (Optional Enhancements)
+- Push notifications for flood alerts
+- Recent flood reports feed
+- Flood risk level indicators on map
+- Ability for citizens to upload images when reporting floods
+
+Constraints:
+- Do NOT redesign the entire app
+- Only fix broken parts and add the requested features
+- Keep code clean, modular, and documented
+- Explain changes clearly and how to test
+
+Output:
+1. Summary of what was fixed/added
+2. Code changes (organized by feature)
+3. How to test new features

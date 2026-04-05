@@ -1,0 +1,120 @@
+You are a senior full-stack engineer and data engineer.
+
+I want you to **create a web app** that predicts and alerts floods in Kosovo, specifically Prishtina. The app must use **real-world data sources**, have **full Albanian translation as the main language**, and feature a **real interactive map like a weather app**, which is the first thing users see on the home page.
+
+---
+
+### 1. DATA SOURCES & FLOOD PREDICTION
+
+* Integrate **real data sources** to estimate flood risk:
+
+  * Weather APIs (rainfall, storms)
+  * River/river-level APIs
+  * Hydrography datasets for Kosovo
+  * Public datasets, GIS sources, or open satellite imagery
+  * Social media sources (optional) for citizen reports
+
+* Create a **flood risk score** for Prishtina areas
+
+  * Scale: Low / Medium / High / Critical
+  * Show this as a warning on the home page prominently
+
+* Citizens can also submit **reports with images and location**, which feed into risk evaluation
+
+* Authorities can see **all reports and flood risk overlays** on the map
+
+---
+
+### 2. INTERACTIVE MAP
+
+* Use a real map library: Leaflet, Mapbox, or Google Maps
+* Center on **Prishtina, Kosovo**
+* Map features:
+
+  * Zoom, pan, click markers
+  * Markers for citizen-reported floods
+  * Heatmap or overlay showing **predicted flood risk**
+* Map is **the first thing visible on the home page**
+* Clicking markers or overlays shows details of risk and report info
+
+---
+
+### 3. AUTHENTICATION & ROLES
+
+* Two roles:
+
+  1. **Citizen** (default)
+
+     * Can view flood risk, map, and alerts
+     * Can submit flood reports with images and location
+     * Cannot access admin features
+  2. **Authority**
+
+     * Can access dashboard with all citizen reports
+     * Can see risk maps and overlays
+     * Cannot submit citizen reports
+
+* Authority registration requires **special code**: `"authority2026"`
+
+* Store users in DB with:
+
+  * email
+  * hashed password
+  * role
+
+* Redirect after login by role:
+
+  * Citizen → home/map
+  * Authority → admin dashboard
+
+* Protect routes according to role
+
+---
+
+### 4. ALBANIAN LANGUAGE (PRIMARY)
+
+* Albanian is the **default language**
+* All UI text, messages, alerts, and reports must be fully in Albanian
+* Centralized translation system (JSON or object)
+* Optionally include English as secondary language
+* Language toggle must persist (localStorage or cookies)
+
+---
+
+### 5. UI/UX
+
+* Modern, clean, mobile-friendly design
+* Home page shows:
+
+  1. Map (first thing)
+  2. Flood risk warning (prominent)
+  3. Notifications / recent reports below
+* Buttons, alerts, forms should be intuitive
+* Keep app simple, clear, and professional
+
+---
+
+### 6. OUTPUT EXPECTATIONS
+
+1. Fully functional code with:
+
+   * Real data integration for flood prediction
+   * Working auth + roles
+   * Map with live markers and risk overlays
+   * Full Albanian translation
+2. Explanation of:
+
+   * How flood risk is calculated
+   * How data sources are integrated
+   * How authentication and roles work
+3. Instructions to run, test, and update data
+4. If some real-time data cannot be fetched, mock realistic data and explain
+
+---
+
+### ⚠️ Constraints
+
+* Do NOT redesign UI unnecessarily
+* Do NOT hardcode English anywhere
+* Only add missing features or fix broken ones
+* Keep code clean and modular

@@ -1,0 +1,78 @@
+AI Urban Flood Detection System – Prishtina
+
+1️⃣ We Are Locals
+We are developers and residents of Prishtina, aware of the recurring urban flooding problem in the city center. Our project aims to improve safety and urban resilience by leveraging AI, real-time monitoring, and citizen alerts.
+
+2️⃣ The Problem
+Central streets in Prishtina frequently flood during heavy rains due to blocked or poorly maintained drainage systems. This creates risks to safety, interrupts daily life, causes material damage, and increases health hazards. The lack of real-time monitoring and alert systems worsens the problem.
+
+3️⃣ Context / Background
+
+Causes of the Problem:
+
+Infrastructure Issues:
+Blocked drains (trash, plastic, debris)
+Old and insufficient drainage systems
+Lack of maintenance (drains not cleaned or inspected regularly)
+Urban Development Challenges:
+High building density → less green space → reduced water absorption
+Excess concrete and asphalt → water cannot penetrate soil
+Construction near water paths → disrupts natural water flow
+Environmental Factors:
+Heavy, fast rainfall → large water volume in short time
+Climate change → more frequent and intense storms
+
+Consequences:
+
+Urban Impact: Impassable roads, traffic congestion, accidents
+Economic Damage: Damaged vehicles, shops, buildings (basements)
+Social Impact: Daily life disrupted, pedestrian risks
+Health Risks: Contact with contaminated water → potential spread of bacteria/diseases
+
+4️⃣ AI-Based Solutions
+
+Intelligent Drain Monitoring (Computer Vision)
+Cameras at key drains detect blockages and flood risks
+Sends alerts to maintenance teams
+Flood Prediction & Real-Time Panel
+Uses meteorological and historical flood data
+Predicts flood locations and timing
+Authority panel: Live water levels, risk zones, decision support
+Citizen panel: Simplified alerts and maps
+Citizen Alert System
+Mobile/web notifications: “Avoid this street – flood detected”
+Smart Traffic Light System
+AI suggests alternative routes
+Reduces traffic in flooded areas
+
+5️⃣ Technology Stack
+
+Frontend: React.js + Tailwind or Material UI
+Citizen Panel: Live flood alerts, map visualization, push notifications
+Authority Panel: Real-time dashboard, camera feed (optional), flood history
+Backend: Node.js + Express
+Routes: /api/floods, /api/alerts, /api/camera-feed (optional)
+Data Fetcher: Pulls live weather data from IHMK-RKS and OpenWeatherMap
+AI Prediction Module: Simple ML (Random Forest/Regression via TensorFlow.js or Python API)
+Database: MongoDB (NoSQL for flexibility) or PostgreSQL (SQL for complex queries)
+Stores weather data, drain/flood info, alerts history, optionally images
+Deployment/Prototyping: Replit (combine frontend & backend)
+
+6️⃣ Design & Functional Details
+
+Frontend Design:
+React components for citizen and authority dashboards
+Visual map of high-risk zones, alert pop-ups, live camera feeds (optional)
+Tailwind/Material UI for responsive and clean design
+Backend Design:
+Fetch live meteorological data automatically (API or scraping)
+Process historical flood and rainfall data for AI prediction
+Serve alerts and dashboard data via REST APIs
+Data Sources:
+IHMK-RKS (local meteorological data)
+OpenWeatherMap API for Prishtina
+Facebook posts from KOMUNA E PRISHTINES (citizen alerts)
+Citizen-submitted photos of blocked drains
+
+End Goal:
+Develop a minimum viable product (MVP) that predicts floods, monitors drains, notifies citizens, and provides a live authority dashboard to support quick urban flood response.

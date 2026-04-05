@@ -1,0 +1,51 @@
+You are a senior full-stack engineer.
+
+I have a flood alert app that mostly works, but there are **critical issues to fix**. Do NOT redesign the UI or change parts that already work correctly.
+
+Your tasks:
+
+1. Translation Fixes (Critical)
+- Ensure **all UI text, messages, buttons, alerts, and sections** are fully translated and integrated into the translation system (Albanian/English).
+- Specifically, fix these sections:
+    - "Alert authorities" button
+    - "Çfarë të bëni në rast përmbytjeje" guidance section
+- When switching to English, all text including the above must display in English.
+- Keep Albanian as the default language.
+- Ensure the language toggle persists user preference.
+
+2. Map Fixes
+- Home page map must show **user’s real location** using GPS/browser geolocation.
+- Update the user marker dynamically if they move.
+- Show flood/high-risk zones as overlays.
+- If the user is in a high-risk zone, display alert in Albanian: "Ju ndodheni në një zonë me rrezik të lartë për përmbytje!"
+- Map must be fully interactive: zoom, pan, click markers.
+- Display citizen flood reports as markers.
+
+3. Authentication / Roles Fix
+- Login system for authority/citizen roles is broken.
+- Fix it so:
+    - Citizens **cannot log in as authority**.
+    - Authorities **cannot log in as citizen**.
+    - Authority registration requires code: "authority2026".
+- Ensure sessions persist and passwords are hashed.
+- Redirect users correctly based on role:
+    - Citizen → home/map dashboard
+    - Authority → admin dashboard
+- Validate all inputs and show errors for invalid login/registration.
+
+4. Emergency & Guidance Sections
+- Keep “Alert authorities” and “Çfarë të bëni…” sections functional.
+- Hook all text in these sections into the translation system so they respect language toggle.
+
+Constraints:
+- Do NOT redesign UI or remove working features.
+- Only fix broken parts: translations, map geolocation, login/role enforcement, language integration for all sections.
+- Keep code clean, modular, and documented.
+
+Output:
+1. Summary of what was fixed.
+2. Code changes organized by feature (translation, map, auth/roles, guidance sections).
+3. Instructions to test:
+    - Language toggle works on all text
+    - Map shows user location and high-risk alerts
+    - Login/roles enforce correct behavior

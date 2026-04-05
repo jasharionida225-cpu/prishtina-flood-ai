@@ -1,0 +1,54 @@
+You are a senior full-stack engineer.
+
+I have a flood alert app with three critical issues that must be fixed. Focus ONLY on the areas listed below. Do NOT redesign the UI unnecessarily or touch other features.
+
+---
+
+1. Login / Authentication Fix
+- The login system is broken, especially after transferring the app to a new Replit account.
+- Fix registration and login for both roles: Citizen and Authority.
+- Citizens **cannot log in as authorities**.
+- Authorities **cannot log in as citizens**.
+- Authority registration requires the code: "authority2026".
+- Ensure sessions persist, passwords are hashed, and all validation works correctly.
+- Redirect users properly:
+    - Citizen → home/map dashboard
+    - Authority → admin dashboard
+
+---
+
+2. Authority Navbar Fix
+- In the authority dashboard, the navbar currently overlaps with command centers and other sections.
+- Fix the layout so that all sections (command centers, panels, alerts) are **properly aligned** and nothing overlaps.
+- Make sure this works on **desktop and mobile**.
+- Only adjust layout/CSS for the navbar and its overlapping sections, nothing else.
+
+---
+
+3. Map Sensors & Flood-Risk Circles Fix
+- Sensor names and locations are currently inaccurate. For example, a sensor may be labeled "Dardania" but is placed in the wrong location on the map.
+- Fix the **sensor locations to match their real-world positions**.
+- Ensure that **sensor readings match the flood-risk circle around them**:
+    - Inner sensor dot = actual sensor status
+    - Outer circle = risk level consistent with sensor reading
+- Citizen flood reports currently appear **directly on top of sensors**, causing confusion.
+    - Place citizen report markers in realistic locations separate from sensor markers.
+- Keep map fully interactive (zoom, pan, click markers).
+- Maintain the current styling of the circles (colors, gradients, glow effects) but ensure **data accuracy**.
+
+---
+
+Constraints:
+- Only fix the three areas above: login, authority navbar, map sensors & risk circles.
+- Do NOT redesign UI unnecessarily or touch working features.
+- Keep code clean, modular, and well-documented.
+
+---
+
+Output:
+1. Explanation of what was fixed in each area.
+2. Updated code organized by feature (login/auth, navbar, map sensors/circles).
+3. Instructions to test:
+    - Login behavior for both roles
+    - Authority navbar alignment on desktop/mobile
+    - Map sensors match real locations, circles match sensor data, citizen reports are separate and accurate

@@ -1,0 +1,14 @@
+[artifact]
+  version = 1
+  kind = "react-vite"
+  title = "Flood Detection"
+  previewPath = "/"
+
+  [[services]]
+  name = "web"
+  path = "/"
+  devCommand = "BASE_PATH=/ PORT=$PORT pnpm --filter @workspace/flood-detection run dev"
+  buildCommand = "pnpm --filter @workspace/flood-detection run build"
+  serveDir = "artifacts/flood-detection/dist/public"
+  serveKind = "static"
+  
